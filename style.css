@@ -1,0 +1,56 @@
+/* Fallback-переменные для светлой темы (вне Telegram) */
+:root {
+    --fb-bg: #ffffff;
+    --fb-text: #111827;
+    --fb-sec-bg: #fa0;
+    --fb-hint: #5c5c5b;
+    --fb-btn: #5c5c5b;
+    --fb-btn-text: #ffffff;
+}
+
+/* Fallback-переменные для тёмной темы (вне Telegram) */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --fb-bg: #020202;
+        --fb-text: #ffffff;
+        --fb-sec-bg: #373124;
+        --fb-hint: #8b9bb4;
+        --fb-btn: #5288c1;
+        --fb-btn-text: #ffffff;
+    }
+}
+
+/* Переопределение для тестирования тем вне Telegram через data-theme */
+html[data-theme="light"] {
+    --tg-theme-bg-color: #FFFFFF;
+    --tg-theme-text-color: #111827;
+    --tg-theme-secondary-bg-color: #fa0;
+    --tg-theme-hint-color: #5c5c5b;
+    --tg-theme-button-color: #5c5c5b;
+    --tg-theme-button-text-color: #ffffff;
+}
+
+html[data-theme="dark"] {
+    --tg-theme-bg-color: #10141f;
+    --tg-theme-text-color: #ffffff;
+    --tg-theme-secondary-bg-color: #353d4c;
+    --tg-theme-hint-color: #8b9bb4;
+    --tg-theme-button-color: #4e14a4;
+    --tg-theme-button-text-color: #ffffff;
+}
+
+/* Базовые классы с CSS-переменными Telegram */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--tg-theme-bg-color, var(--fb-bg));
+    color: var(--tg-theme-text-color, var(--fb-text));
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.tg-surface { background-color: var(--tg-theme-bg-color, var(--fb-bg)); }
+.tg-card { background-color: var(--tg-theme-secondary-bg-color, var(--fb-sec-bg)); }
+.tg-hint { color: var(--tg-theme-hint-color, var(--fb-hint)); }
+.tg-btn {
+    background-color: var(--tg-theme-button-color, var(--fb-btn));
+    color: var(--tg-theme-button-text-color, var(--fb-btn-text));
+}
