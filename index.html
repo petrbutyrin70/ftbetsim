@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Telegram Mini App</title>
+
+    <!-- 1. Официальный SDK Telegram Web Apps (подключается до всех остальных скриптов) -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <!-- Шрифт Inter и Tailwind CSS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Локальные стили -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen flex flex-col items-center px-4 py-6 antialiased">
+
+    <main class="w-full max-w-md space-y-4">
+
+        <!-- Заголовок и статус SDK -->
+        <header class="flex items-center justify-between gap-3">
+            <div>
+                <h1 class="text-xl font-bold tracking-tight">Telegram Mini App</h1>
+                <p id="theme-label" class="text-xs tg-hint mt-0.5">Тема: определение...</p>
+            </div>
+            <span class="tg-card inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium shrink-0">
+                <span id="sdk-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+                <span id="sdk-status">Проверка...</span>
+            </span>
+        </header>
+
+        <!-- Переключатель тем для тестирования вне Telegram -->
+        <section class="tg-card rounded-2xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold">Тест темы (браузер)</span>
+                <span class="text-[11px] tg-hint">data-theme</span>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5" role="group" aria-label="Выбор темы">
+                <button type="button" data-mode="auto" class="theme-btn tg-surface rounded-xl py-2 text-xs font-medium transition active:scale-95">Авто</button>
+                <button type="button" data-mode="light" class="theme-btn tg-surface rounded-xl py-2 text-xs font-medium transition active:scale-95">☀️ Светлая</button>
+                <button type="button" data-mode="dark" class="theme-btn tg-surface rounded-xl py-2 text-xs font-medium transition active:scale-95">🌙 Тёмная</button>
+            </div>
+        </section>
+
+        <!-- Блок вычисленных CSS-переменных Telegram -->
+        <section class="tg-card rounded-2xl p-4 space-y-2.5">
+            <h2 class="text-sm font-semibold">CSS-переменные Telegram</h2>
+            <div id="vars-list" class="space-y-2"></div>
+        </section>
+
+        <!-- Пример адаптивной карточки с кнопкой действия -->
+        <section class="tg-card rounded-2xl p-4 space-y-3">
+            <h2 class="text-sm font-semibold">Адаптивная карточка</h2>
+            <p class="text-sm leading-relaxed">
+                Фон, текст и кнопка автоматически подстраиваются под светлую и тёмную тему Telegram.
+            </p>
+            <p class="text-xs tg-hint">
+                Внутри Telegram кнопка вызывает нативный алерт и тактильный отклик, а в браузере — встроенное уведомление.
+            </p>
+            <button id="action-btn" type="button" class="tg-btn w-full py-3 px-4 rounded-xl text-sm font-semibold shadow-sm transition active:scale-[0.98]">
+                Проверить действие
+            </button>
+        </section>
+
+    </main>
+
+    <!-- Встроенное уведомление (Toast) для обычного браузера -->
+    <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-sm tg-card rounded-2xl px-4 py-3 shadow-lg flex items-center gap-2.5 opacity-0 pointer-events-none translate-y-3 transition-all duration-200 z-50">
+        <span>✅</span>
+        <span id="toast-text" class="text-xs font-medium"></span>
+    </div>
+
+    <!-- Логика приложения -->
+    <script src="app.js"></script>
+</body>
+</html>
